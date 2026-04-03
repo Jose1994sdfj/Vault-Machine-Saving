@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"/>
+  <title>VAULT — Reto de Ahorro</title>
+  <meta name="theme-color" content="#0021B2"/>
+  <link rel="manifest" href="/manifest.json"/>
+  <meta name="apple-mobile-web-app-capable" content="yes"/>
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
+  <meta name="apple-mobile-web-app-title" content="VAULT"/>
+  <link rel="apple-touch-icon" href="/icons/icon-192.png"/>
+  <link rel="apple-touch-icon" sizes="152x152" href="/icons/icon-152.png"/>
+  <meta name="mobile-web-app-capable" content="yes"/>
+  <meta name="description" content="Ahorra $30K, $50K, $100K o $200K en 100 días. Sin bancos, sin complicaciones."/>
+  <meta property="og:title" content="VAULT — Reto de Ahorro 100 Días"/>
+  <meta property="og:image" content="/icons/icon-512.png"/>
+  <link rel="icon" href="/favicon.ico" sizes="any"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;700;800&family=Share+Tech+Mono&display=swap" rel="stylesheet"/>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+  <link rel="stylesheet" href="/styles.css"/>
+</head>
+<body>
+<div id="app">
+
+  <!-- ══ SPLASH ══════════════════════════════════════════════════════════════ -->
+  <div id="splash">
+    <div class="splash-grid"></div>
+    <div class="splash-content">
+      <div class="splash-label">SISTEMA DE AHORRO</div>
+      <div class="splash-title">INDUSTRIAL<br>VAULT</div>
+      <div class="splash-bar"><div class="splash-bar-fill"></div></div>
+      <div class="splash-version">v3.0</div>
+    </div>
+  </div>
+
+  <!-- ══ ONBOARDING ══════════════════════════════════════════════════════════ -->
+  <div id="onboardingScreen" class="screen hidden">
+    <div class="ob-wrap">
+      <button class="ob-skip" id="obSkip">Saltar</button>
+      <div class="ob-icon" id="obIcon">💰</div>
+      <div class="ob-title" id="obTitle"></div>
+      <div class="ob-body"  id="obBody"></div>
+      <div class="ob-dots">
+        <div class="ob-dot active"></div>
+        <div class="ob-dot"></div>
+        <div class="ob-dot"></div>
+      </div>
+      <button class="ob-cta" id="obCta">Siguiente</button>
+    </div>
+  </div>
+
+  <!-- ══ SELECTOR ════════════════════════════════════════════════════════════ -->
+  <div id="selectorScreen" class="screen hidden">
+    <div class="sel-header">
+      <div class="sel-label">VAULT</div>
+      <div class="sel-subtitle">¿Cuánto quieres ahorrar?</div>
+    </div>
+    <div class="sel-grid" id="selGrid"></div>
+    <div class="sel-footer">Tu progreso se guarda en este dispositivo</div>
+  </div>
+
+  <!-- ══ MAIN APP ═════════════════════════════════════════════════════════════ -->
+  <div id="mainScreen" class="screen hidden">
+
+    <!-- TABS NAV -->
+    <div class="bottom-nav">
+      <button class="tab active" data-tab="home">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        <span>Inicio</span>
+      </button>
+      <button class="tab" data-tab="grid">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+        <span>Días</span>
+      </button>
+      <button class="tab" data-tab="list">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+        <span>Semanas</span>
+      </button>
+      <button class="tab" data-tab="chart">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+        <span>Gráficas</span>
+      </button>
+      <button class="tab" data-tab="stats">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="2"/><line x1="8" y1="16" x2="8" y2="12"/><line x1="12" y1="16" x2="12" y2="8"/><line x1="16" y1="16" x2="16" y2="10"/></svg>
+        <span>Datos</span>
+      </button>
+    </div>
+
+    <!-- ── HOME TAB ── -->
+    <div class="tab-pane active" id="tab-home">
+      <div class="home-topbar">
+        <button class="back-btn" id="backBtn">← Retos</button>
+        <div class="home-name" id="homeTitle"></div>
+        <div class="home-daycount" id="homeDay">0/100</div>
+      </div>
+
+      <!-- Anillo de progreso -->
+      <div class="ring-wrap">
+        <svg class="ring-svg" viewBox="0 0 120 120">
+          <circle cx="60" cy="60" r="54" fill="none" stroke="#1a3a5c" stroke-width="8"/>
+          <circle id="ringCircle" cx="60" cy="60" r="54" fill="none"
+            stroke="#00F0FF" stroke-width="8"
+            stroke-dasharray="339.3" stroke-dashoffset="339.3"
+            stroke-linecap="round" transform="rotate(-90 60 60)"
+            style="transition:stroke-dashoffset 0.8s cubic-bezier(.4,0,.2,1)"/>
+        </svg>
+        <div class="ring-center">
+          <div class="ring-pct"  id="ringPct">0%</div>
+          <div class="ring-saved" id="ringSaved">$0</div>
+          <div class="ring-label" id="ringLabel">de meta</div>
+        </div>
+      </div>
+
+      <!-- Racha -->
+      <div class="streak-bar">
+        <span class="streak-fire">🔥</span>
+        <span class="streak-val" id="streakVal">0</span>
+        <span class="streak-txt" id="streakDays">días seguidos</span>
+      </div>
+
+      <!-- Card del día pendiente -->
+      <div class="today-card" id="todayCard">
+        <div class="today-label">HOY — DÍA <span id="todayNum">—</span></div>
+        <div class="today-amount" id="todayAmt">$0</div>
+        <div class="today-eq" id="todayEq"></div>
+        <button class="btn-pay" id="btnPay">✓ Marcar como pagado</button>
+      </div>
+
+      <!-- Mensaje de reto completado -->
+      <div class="today-done hidden" id="todayDone">
+        <div class="done-icon">🏆</div>
+        <div class="done-title">¡Reto completado!</div>
+        <div class="done-body">Lograste tu meta de 100 días.</div>
+      </div>
+
+      <!-- Totales secundarios -->
+      <div class="home-footer-stats">
+        <div class="hfs-item">
+          <div class="hfs-label">Meta</div>
+          <div class="hfs-val" id="heroGoal">—</div>
+        </div>
+        <div class="hfs-divider"></div>
+        <div class="hfs-item">
+          <div class="hfs-label">Falta</div>
+          <div class="hfs-val" id="heroRemaining">—</div>
+        </div>
+        <div class="hfs-divider"></div>
+        <div class="hfs-item">
+          <div class="hfs-label">Días</div>
+          <div class="hfs-val" id="heroDaysLeft">—</div>
+        </div>
+      </div>
+
+      <!-- Botón compartir -->
+      <button class="btn-share" id="btnShare">Compartir mi progreso</button>
+    </div>
+
+    <!-- ── GRID TAB ── -->
+    <div class="tab-pane" id="tab-grid">
+      <div class="tab-header">
+        <span class="tab-header-title">100 días</span>
+        <button class="gc-btn" id="filterBtn">MOSTRAR: TODOS</button>
+      </div>
+      <div class="days-grid" id="daysGrid"></div>
+    </div>
+
+    <!-- ── LIST TAB ── -->
+    <div class="tab-pane" id="tab-list">
+      <div class="week-list" id="weekList"></div>
+    </div>
+
+    <!-- ── CHART TAB ── -->
+    <div class="tab-pane" id="tab-chart">
+      <div class="chart-section">
+        <div class="chart-header">Acumulado vs meta</div>
+        <div class="chart-wrap"><canvas id="chartAccum"></canvas></div>
+      </div>
+      <div class="chart-section">
+        <div class="chart-header">Ahorro por día</div>
+        <div class="chart-wrap"><canvas id="chartDaily"></canvas></div>
+      </div>
+      <div class="chart-section">
+        <div class="chart-header">Distribución semanal</div>
+        <div class="chart-wrap"><canvas id="chartWeekly"></canvas></div>
+      </div>
+    </div>
+
+    <!-- ── STATS TAB ── -->
+    <div class="tab-pane" id="tab-stats">
+      <div class="stats-grid" id="statsGrid"></div>
+      <div class="heatmap-section">
+        <div class="chart-header">Mapa de calor — 100 días</div>
+        <div class="heatmap" id="heatmap"></div>
+      </div>
+      <div class="next-section">
+        <div class="chart-header">Próximos pendientes</div>
+        <div id="nextPending"></div>
+      </div>
+    </div>
+
+  </div><!-- /mainScreen -->
+
+  <!-- ══ CELEBRACIÓN (overlay) ════════════════════════════════════════════════ -->
+  <div id="celebrationScreen" class="cel-overlay hidden">
+    <div class="cel-panel">
+      <div class="cel-icon" id="celIcon">🏆</div>
+      <div class="cel-title" id="celTitle"></div>
+      <div class="cel-msg"   id="celMsg"></div>
+      <div class="cel-saved-wrap">
+        <div class="cel-saved-label">Total ahorrado</div>
+        <div class="cel-saved-num" id="celSaved">$0</div>
+      </div>
+      <button class="btn-share cel-share" id="celShare">Compartir por WhatsApp</button>
+      <button class="btn-secondary" id="celClose">Continuar</button>
+    </div>
+  </div>
+
+  <!-- ══ MODAL DÍA ═════════════════════════════════════════════════════════════ -->
+  <div id="modal" class="modal hidden">
+    <div class="modal-bg" id="modalBg"></div>
+    <div class="modal-panel">
+      <div class="modal-top">
+        <div class="modal-badge" id="modalBadge">DÍA 01</div>
+        <div class="modal-status" id="modalTicker">PENDIENTE</div>
+        <button class="modal-x" id="modalClose">✕</button>
+      </div>
+      <div class="modal-amount-wrap">
+        <span class="modal-currency">$</span>
+        <span class="modal-amount" id="modalAmt">0</span>
+      </div>
+      <div class="modal-equation" id="modalEq"></div>
+      <div class="modal-actions">
+        <button class="btn-pay modal-pay" id="modalPay">▶ Registrar pago</button>
+        <button class="btn-secondary hidden" id="modalUndo">✕ Desmarcar</button>
+      </div>
+    </div>
+  </div>
+
+</div><!-- /app -->
+<script src="/data.js"></script>
+<script src="/app.js"></script>
+</body>
+</html>
